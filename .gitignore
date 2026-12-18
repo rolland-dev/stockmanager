@@ -1,0 +1,23 @@
+
+# Fichiers sensibles Laravel
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+
+# Dépendances
+/backend/vendor/
+/backend/node_modules/
+/node_modules/
+
+# Base de données locale
+/backend/database/*.sqlite
+
+# Caches et fichiers temporaires
+/backend/storage/*.key
+/backend/storage/framework/cache/
+/backend/storage/framework/sessions/
+/backend/storage/framework/views/
+/backend/bootstrap/cache/*.php
+*.log
+.DS_Store
+Thumbs.db
