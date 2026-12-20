@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProduitController;
+use App\Http\Controllers\Api\FournisseurController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -17,5 +18,11 @@ Route::middleware(['auth:sanctum', 'permission:produits.creer'])
 Route::middleware(['auth:sanctum', 'permission:produits.modifier'])
     ->put('/sites/{site}/produits/{produit}', [ProduitController::class, 'update']);
 
-    Route::middleware(['auth:sanctum', 'permission:produits.supprimer'])
+Route::middleware(['auth:sanctum', 'permission:produits.supprimer'])
     ->delete('/sites/{site}/produits/{produit}', [ProduitController::class, 'destroy']);
+
+Route::middleware(['auth:sanctum', 'permission:fournisseurs.consulter'])
+    ->get('/sites/{site}/fournisseurs', [FournisseurController::class, 'index']);
+
+Route::middleware(['auth:sanctum', 'permission:fournisseurs.creer'])
+    ->post('/sites/{site}/fournisseurs', [FournisseurController::class, 'store']);

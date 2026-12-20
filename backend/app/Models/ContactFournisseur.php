@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ContactFournisseur extends Model
 {
+    protected $table = 'contacts_fournisseurs';
+    
     protected $fillable = [
         'fournisseur_id',
         'nom',

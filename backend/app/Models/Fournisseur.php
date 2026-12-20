@@ -49,4 +49,12 @@ class Fournisseur extends Model
     {
         return $this->hasMany(ContactFournisseur::class);
     }
+
+    /**
+     * Produits associés à ce fournisseur.
+     */
+    public function produits(): HasMany
+    {
+        return $this->hasMany(ProduitFournisseur::class);
+    }
 }
