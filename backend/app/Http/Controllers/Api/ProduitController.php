@@ -321,4 +321,96 @@ class ProduitController extends Controller
         ]);
     }
 
+    public function destroy(Request $request)
+    {
+        $siteId = $request->route('site');
+        $produitId = $request->route('produit');
+
+        // Vérifier l'identifiant du site
+        if (!ctype_digit((string) $siteId) || (int) $siteId <= 0) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Identifiant de site invalide.',
+            ], 400);
+        }
+
+        $siteId = (int) $siteId;
+
+        if (!Site::where('id', $siteId)->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Le site demandé n’existe pas.',
+            ], 404);
+        }
+
+        // Vérifier l'identifiant du produit
+        if (!ctype_digit((string) $produitId) || (int) $produitId <= 0) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Identifiant de produit invalide.',
+            ], 400);
+        }
+
+        $produit = Produit::find((int) $produitId);
+
+        if (!$produit) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Le produit demandé n’existe pas.',
+            ], 404);
+        }
+
+        // Vérifier si l'utilisateur est administrateur global
+        $administrateurGlobal = $request->user()
+            ->roles()
+            ->where('roles.code', 'ADMIN')
+            ->whereNull('utilisateur_role.site_id')
+            ->where('roles.actif', true)
+            ->exists();
+
+        // Vérifier le propriétaire du produit
+        if ($produit->site_id === null) {
+            if (!$administrateurGlobal) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Seul un administrateur global peut supprimer un produit commun.',
+                ], 403);
+            }
+        } elseif ((int) $produit->site_id !== $siteId) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Ce produit n’appartient pas au site demandé.',
+            ], 403);
+        }
+
+        // Vérifier si le produit possède un historique de stock
+        
+        $relationsUtilisees = [
+            'mouvements' => 'un historique de stock',
+            'niveauxStock' => 'des niveaux de stock',
+            'reservations' => 'des réservations',
+            'lignesTransferts' => 'des lignes de transfert',
+            'fournisseurs' => 'des associations fournisseurs',
+            'parametresSites' => 'des paramètres par site',
+            'parametresConsommation' => 'des paramètres de consommation',
+        ];
+
+        foreach ($relationsUtilisees as $relation => $description) {
+            if ($produit->$relation()->exists()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Ce produit possède {$description}. Sa suppression est interdite. Vous pouvez le désactiver.",
+                ], 409);
+            }
+        }
+
+
+        // Supprimer le produit
+        $produit->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Produit supprimé avec succès.',
+        ]);
+    }
 }

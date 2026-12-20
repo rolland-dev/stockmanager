@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MouvementStock extends Model
 {
+    protected $table = 'mouvements_stock';
+    
     protected $fillable = [
         'produit_id',
         'depot_id',

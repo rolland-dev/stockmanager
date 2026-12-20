@@ -16,3 +16,6 @@ Route::middleware(['auth:sanctum', 'permission:produits.creer'])
 
 Route::middleware(['auth:sanctum', 'permission:produits.modifier'])
     ->put('/sites/{site}/produits/{produit}', [ProduitController::class, 'update']);
+
+    Route::middleware(['auth:sanctum', 'permission:produits.supprimer'])
+    ->delete('/sites/{site}/produits/{produit}', [ProduitController::class, 'destroy']);

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HistoriquePrixAchat extends Model
 {
+    
     protected $fillable = [
         'produit_fournisseur_id',
         'prix_achat',

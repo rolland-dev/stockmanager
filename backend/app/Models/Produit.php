@@ -31,52 +31,60 @@ class Produit extends Model
         ];
     }
 
-    /**
-     * Site propriétaire du produit.
-     * NULL signifie que le produit est commun à tous les sites.
-     */
     public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class);
     }
 
-    /**
-     * Catégorie du produit.
-     */
     public function categorie(): BelongsTo
     {
         return $this->belongsTo(Categorie::class);
     }
 
-    /**
-     * Marque du produit.
-     */
     public function marque(): BelongsTo
     {
         return $this->belongsTo(Marque::class);
     }
 
-    /**
-     * Unité de stockage du produit.
-     */
     public function unite(): BelongsTo
     {
         return $this->belongsTo(Unite::class);
     }
 
-    /**
-     * Fournisseurs associés au produit.
-     */
     public function fournisseurs(): HasMany
     {
         return $this->hasMany(ProduitFournisseur::class);
     }
 
-    /**
-     * Paramètres spécifiques du produit par site.
-     */
     public function parametresSites(): HasMany
     {
         return $this->hasMany(ParametreProduitSite::class);
     }
+
+    public function mouvements(): HasMany
+    {
+        return $this->hasMany(MouvementStock::class);
+    }
+
+    public function lignesTransferts(): HasMany
+    {
+        return $this->hasMany(LigneTransfertStock::class);
+    }
+
+    public function niveauxStock(): HasMany
+    {
+        return $this->hasMany(NiveauStock::class);
+    }
+
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(ReservationStock::class);
+    }
+
+    public function parametresConsommation(): HasMany
+    {
+        return $this->hasMany(ParametreConsommationStock::class);
+    }
+
+   
 }
