@@ -8,4 +8,5 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::middleware('auth:sanctum')->get('/produits', [ProduitController::class, 'index']);
+Route::middleware(['auth:sanctum', 'permission:produits.consulter'])
+    ->get('/sites/{site}/produits', [ProduitController::class, 'index']);

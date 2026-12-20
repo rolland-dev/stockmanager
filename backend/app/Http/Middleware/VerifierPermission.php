@@ -34,8 +34,15 @@ class VerifierPermission
             ? $site->id
             : ($site !== null ? (int) $site : null);
 
+        // Vérifier si l'utilisateur est administrateur global
+        $administrateurGlobal = $user->roles()
+            ->where('roles.code', 'ADMIN')
+            ->whereNull('utilisateur_role.site_id')
+            ->where('roles.actif', true)
+            ->exists();
+
         // Vérifier que l'utilisateur a accès au site
-        if ($siteId !== null) {
+        if ($siteId !== null && !$administrateurGlobal) {
             $accesAutorise = $user->sites()
                 ->where('sites.id', $siteId)
                 ->exists();
