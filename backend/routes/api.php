@@ -26,3 +26,9 @@ Route::middleware(['auth:sanctum', 'permission:fournisseurs.consulter'])
 
 Route::middleware(['auth:sanctum', 'permission:fournisseurs.creer'])
     ->post('/sites/{site}/fournisseurs', [FournisseurController::class, 'store']);
+
+Route::middleware(['auth:sanctum', 'permission:fournisseurs.modifier'])
+    ->put('/sites/{site}/fournisseurs/{fournisseur}', [FournisseurController::class, 'update']);
+
+Route::middleware(['auth:sanctum', 'permission:fournisseurs.supprimer'])
+    ->delete('/sites/{site}/fournisseurs/{fournisseur}', [FournisseurController::class, 'destroy']);
