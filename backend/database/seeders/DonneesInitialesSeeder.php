@@ -73,28 +73,31 @@ class DonneesInitialesSeeder extends Seeder
             Permission::pluck('id')->toArray()
         );
 
-        Site::firstOrCreate(
-            ['code' => 'SITE-001'],
-            [
+        $site = Site::where('code', 'SITE001')->first();
+
+        if (!$site) {
+            $site = Site::create([
                 'nom' => 'Site principal',
+                'code' => 'SITE001',
                 'adresse' => '',
                 'telephone' => '',
                 'email' => '',
                 'actif' => true,
-            ]
-        );
-
-        $site = Site::where('code', 'SITE-001')->first();
+            ]);
+        }
 
         Depot::firstOrCreate(
-            ['code' => 'DEP-001'],
             [
                 'site_id' => $site->id,
+                'code' => 'DEP-001',
+            ],
+            [
                 'nom' => 'Dépôt principal',
                 'adresse' => '',
                 'actif' => true,
             ]
         );
+        
         $emailAdmin = env('ADMIN_EMAIL');
         $motDePasseAdmin = env('ADMIN_PASSWORD');
 
